@@ -29,26 +29,13 @@ public class ItemInfinitorch extends Item implements IHasModel {
                                       EnumFacing facing,
                                       float hitX, float hitY, float hitZ) {
 
-        ItemStack stack = player.getHeldItem(hand);
+        ItemStack torchStack = new ItemStack(Item.getItemFromBlock(Blocks.TORCH));
 
-        BlockPos placePos = pos.offset(facing);
+        EnumActionResult result = torchStack.getItem().onItemUse(
+                player, world, pos, hand, facing, hitX, hitY, hitZ
+        );
 
-        if (!player.canPlayerEdit(placePos, facing, stack)) {
-            return EnumActionResult.FAIL;
-        }
-
-        IBlockState state = Blocks.TORCH.getDefaultState();
-
-        if (Blocks.TORCH.canPlaceBlockAt(world, placePos)) {
-
-            if (!world.isRemote) {
-                world.setBlockState(placePos, state, 3);
-            }
-
-            return EnumActionResult.SUCCESS;
-        }
-
-        return EnumActionResult.FAIL;
+        return result;
     }
 
     @Override

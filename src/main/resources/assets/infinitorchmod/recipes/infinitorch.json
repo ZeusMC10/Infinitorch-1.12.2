@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "RTR",
+    "GRG"
+  ],
+  "key": {
+    "R": { "item": "minecraft:redstone" },
+    "T": { "item": "minecraft:torch" },
+    "G": { "item": "minecraft:glowstone_dust" }
+  },
+  "result": {
+    "item": "infinitorchmod:infinitorch",
+    "count": 1
+  }
+}
