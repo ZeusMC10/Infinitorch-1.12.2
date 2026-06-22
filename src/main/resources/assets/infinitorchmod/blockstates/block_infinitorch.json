@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "facing=up":    { "model": "infinitorchmod:block_infinitorch" },
+    "facing=north": { "model": "infinitorchmod:infinitorch_wall", "y": 270 },
+    "facing=south": { "model": "infinitorchmod:infinitorch_wall", "y": 90 },
+    "facing=west":  { "model": "infinitorchmod:infinitorch_wall", "y": 180 },
+    "facing=east":  { "model": "infinitorchmod:infinitorch_wall", "y": 0 }
+  }
+}

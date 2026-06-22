@@ -2,11 +2,10 @@ package com.zeus.infinitorchmod.objects.items;
 
 import com.zeus.infinitorchmod.Main;
 import com.zeus.infinitorchmod.util.interfaces.IHasModel;
-import net.minecraft.block.state.IBlockState;
+import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
@@ -14,9 +13,10 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class ItemInfinitorch extends Item implements IHasModel {
+public class ItemInfinitorch extends ItemBlock implements IHasModel {
 
-    public ItemInfinitorch(String name) {
+    public ItemInfinitorch(String name, Block block) {
+        super(block);
         setUnlocalizedName(name);
         setRegistryName(name);
         setMaxStackSize(1);
@@ -29,11 +29,16 @@ public class ItemInfinitorch extends Item implements IHasModel {
                                       EnumFacing facing,
                                       float hitX, float hitY, float hitZ) {
 
-        ItemStack torchStack = new ItemStack(Item.getItemFromBlock(Blocks.TORCH));
-
-        EnumActionResult result = torchStack.getItem().onItemUse(
-                player, world, pos, hand, facing, hitX, hitY, hitZ
+        EnumActionResult result = super.onItemUse(
+                player, world, pos, hand,
+                facing, hitX, hitY, hitZ
         );
+
+        if (result == EnumActionResult.SUCCESS
+                && !player.capabilities.isCreativeMode) {
+
+            player.setHeldItem(hand, new ItemStack(this));
+        }
 
         return result;
     }
